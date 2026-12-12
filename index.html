@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavel Smirnov — сайты, Telegram-боты и автоматизация для малого бизнеса</title>
+<meta name="description" content="Pavel Smirnov: лендинги, Telegram-боты записи и заявок, автоматизация рутины — парсинг, отчёты, выгрузки. Работаю по ТЗ, черновик через 2 дня.">
+<meta property="og:title" content="Pavel Smirnov — сайты и Telegram-боты для малого бизнеса">
+<meta property="og:description" content="Лендинги, боты записи и заявок, автоматизация рутины. Показываю рабочее демо до оплаты.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg-soft: #121820;
+    --card: #161e27;
+    --border: #23303d;
+    --text: #e9eef4;
+    --muted: #8a99a8;
+    --accent: #37c98b;
+    --accent-soft: rgba(55, 201, 139, .12);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+  /* header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 15, 20, .82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(35, 48, 61, .7);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; font-size: 14.5px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer; transition: .16s;
+  }
+  .btn-primary { background: var(--accent); color: #07130d; }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--border); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: #3c4d5f; background: #141b24; }
+  .nav .btn { padding: 9px 16px; font-size: 14px; }
+
+  /* hero */
+  .hero { padding: 84px 0 64px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; width: 620px; height: 620px; right: -180px; top: -260px;
+    background: radial-gradient(circle, rgba(55,201,139,.16), transparent 65%);
+    pointer-events: none;
+  }
+  .tag {
+    display: inline-block; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(55,201,139,.35); background: var(--accent-soft);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 54px); line-height: 1.08; letter-spacing: -.03em;
+    margin: 0 0 20px; max-width: 780px; font-weight: 700;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 620px; margin: 0 0 30px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 42px; margin-top: 46px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 64px 0; }
+  .section-head { margin-bottom: 34px; }
+  h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -.02em; margin: 0 0 10px; }
+  .section-head p { color: var(--muted); margin: 0; max-width: 620px; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; transition: .18s;
+  }
+  .card:hover { border-color: #33465a; transform: translateY(-2px); }
+  .card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.6px; }
+  .card ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.6px; }
+  .card li + li { margin-top: 5px; }
+  .icon {
+    width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 20px; margin-bottom: 16px;
+  }
+
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .price { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .price small { font-size: 13px; font-weight: 500; color: var(--muted); }
+
+  /* demo */
+  .demo-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; justify-items: center; }
+  .demo-phones img {
+    width: 100%; max-width: 320px; display: block; border-radius: 26px;
+    border: 1px solid var(--border);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .5);
+  }
+  .demo-bottom { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+  .demo-list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px;
+  }
+  .demo-list li { padding-left: 26px; position: relative; color: var(--muted); font-size: 15px; }
+  .demo-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* steps */
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step { position: relative; padding-top: 8px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px; margin-bottom: 14px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 15px;
+  }
+  .step h4 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.3px; }
+
+  /* faq */
+  details {
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; background: var(--bg-soft);
+    margin-bottom: 10px;
+  }
+  details[open] { background: var(--card); }
+  summary { cursor: pointer; font-weight: 600; font-size: 15.5px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--accent); font-weight: 700; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); font-size: 14.6px; margin: 12px 0 0; }
+
+  /* cta */
+  .cta {
+    background: linear-gradient(135deg, #14251e, #101820 60%);
+    border: 1px solid #244b38; border-radius: 22px; padding: 44px; text-align: center;
+  }
+  .cta h2 { margin-bottom: 12px; }
+  .cta p { color: var(--muted); margin: 0 auto 26px; max-width: 520px; }
+  .cta .hero-actions { justify-content: center; }
+
+  footer { padding: 34px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer-inner a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .grid-3, .steps { grid-template-columns: repeat(2, 1fr); }
+    .demo-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-2, .steps { grid-template-columns: 1fr; }
+    .hero { padding: 56px 0 40px; }
+    .hero-stats { gap: 26px; margin-top: 34px; }
+    .cta { padding: 30px 22px; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Pavel Smirnov<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#demo">Демо</a>
+      <a href="#how">Как работаем</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Обсудить задачу</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">для малого бизнеса и мастеров</span>
+      <h1>Сайт, бот и автоматизация — <em>без лишних звонков и рутины</em></h1>
+      <p class="lead">
+        Делаю лендинги, Telegram-ботов записи и заявок, автоматизацию рутины: парсинг, отчёты, выгрузки.
+        Показываю рабочее демо до оплаты — вы видите, что получите.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Написать</a>
+        <a class="btn btn-ghost" href="#demo">Посмотреть демо бота</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>2 дня</b><span>до первого черновика</span></div>
+        <div class="stat"><b>1 мастер</b><span>салон, барбершоп, репетитор</span></div>
+        <div class="stat"><b>0 ₽</b><span>за демо и консультацию</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Что заказывают чаще всего</h2>
+        <p>Три направления, которые решают конкретную боль: «клиенты не записываются сами», «заявки теряются», «рутина съедает вечер».</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>Лендинг</h3>
+          <p>Одна страница, которая объясняет услугу и собирает заявки.</p>
+          <ul>
+            <li>адаптив под телефон</li>
+            <li>форма заявки с уведомлением</li>
+            <li>тексты и структура под ваш бизнес</li>
+          </ul>
+          <div class="price-row"><span class="price">от 6 000 ₽</span><small>3–5 дней</small></div>
+        </div>
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>Telegram-бот записи</h3>
+          <p>Клиент выбирает услугу, день и время сам — без переписки с вами.</p>
+          <ul>
+            <li>свободные слоты считаются автоматически</li>
+            <li>уведомление о записи и отмене</li>
+            <li>напоминание клиенту за 2 часа</li>
+          </ul>
+          <div class="price-row"><span class="price">от 9 000 ₽</span><small>3–5 дней</small></div>
+        </div>
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>Автоматизация</h3>
+          <p>Парсинг, выгрузки и отчёты, которые делаются сами по расписанию.</p>
+          <ul>
+            <li>сбор цен и товаров с сайтов</li>
+            <li>выгрузка в Excel / Google Sheets</li>
+            <li>отчёт в Telegram или на почту</li>
+          </ul>
+          <div class="price-row"><span class="price">от 5 000 ₽</span><small>2–5 дней</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Пакеты</h2>
+        <p>Отдельные услуги дешевле, пакеты — выгоднее и не требуют вас как посредника между сайтом и ботом.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Под ключ для мастера</h3>
+          <p>Лендинг + бот записи + настройка у вас.</p>
+          <ul>
+            <li>страница с услугами и ценами</li>
+            <li>запись без звонков</li>
+            <li>уведомления и напоминания</li>
+          </ul>
+          <div class="price-row"><span class="price">22 000 ₽</span><small>7–10 дней</small></div>
+        </div>
+        <div class="card">
+          <h3>Учёт без рутины</h3>
+          <p>Парсер + Google Sheets + отчёт в Telegram.</p>
+          <ul>
+            <li>данные собираются сами</li>
+            <li>таблица всегда актуальна</li>
+            <li>уведомление при изменениях</li>
+          </ul>
+          <div class="price-row"><span class="price">18 000 ₽</span><small>5–8 дней</small></div>
+        </div>
+        <div class="card">
+          <h3>Магазин в Telegram</h3>
+          <p>Каталог, заказ, уведомление о новом заказе.</p>
+          <ul>
+            <li>товары с фото и ценами</li>
+            <li>корзина и оформление</li>
+            <li>админка для заказов</li>
+          </ul>
+          <div class="price-row"><span class="price">25 000 ₽</span><small>10–14 дней</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Демо: бот записи</h2>
+        <p>Рабочий бот для салона красоты. Ниже — реальный интерфейс, а не картинка из конструктора.</p>
+      </div>
+      <div class="demo-phones">
+        <img src="assets/bot-1.png" alt="Меню бота записи">
+        <img src="assets/bot-2.png" alt="Выбор свободного времени">
+        <img src="assets/bot-3.png" alt="Подтверждение записи">
+      </div>
+      <div class="demo-bottom">
+        <ul class="demo-list">
+          <li>свободное время считается по длительности услуги</li>
+          <li>занятый слот исчезает из выбора</li>
+          <li>уведомление о новой записи и отмене в Telegram</li>
+          <li>напоминание клиенту за 2 часа</li>
+          <li>панель администратора на день и статистику</li>
+          <li>отмена записи в один клик</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Хочу такого бота</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Как проходит работа</h2>
+        <p>Прозрачно: вы всегда знаете, на каком этапе задача и что будет дальше.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Задача</h4><p>Обсуждаем, что болит: заявки, запись, рутина. Предлагаю решение и фиксируем цену.</p></div>
+        <div class="step"><h4>Черновик</h4><p>Через 2 дня показываю рабочую версию — не картинку, а то, что можно потрогать.</p></div>
+        <div class="step"><h4>Правки</h4><p>Меняем тексты, кнопки, порядок блоков. Входит в стоимость, без счётчика правок.</p></div>
+        <div class="step"><h4>Запуск</h4><p>Публикую, настраиваю уведомления и показываю, как этим пользоваться.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Частые вопросы</h2></div>
+      <details>
+        <summary>Мне нужны технические знания?</summary>
+        <p>Нет. Всё, что нужно от вас — рассказать, чем занимаетесь, показать услуги и цены, и получать уведомления. Остальное на мне.</p>
+      </details>
+      <details>
+        <summary>Где это будет работать?</summary>
+        <p>Сайт — на хостинге, домен подключу. Бот — в Telegram, работает с телефона и компьютера, ничего устанавливать не нужно.</p>
+      </details>
+      <details>
+        <summary>Что если мне не понравится результат?</summary>
+        <p>Черновик вы видите до оплаты и правок. Если решение не подходит — не берёмся или меняем подход, пока не станет удобно.</p>
+      </details>
+      <details>
+        <summary>Сколько стоит поддержка?</summary>
+        <p>Мелкие правки после сдачи — бесплатно в первые 14 дней. Дальше по часам или небольшим абонементом.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Расскажите, что нужно — предложу решение</h2>
+        <p>Напишите в Telegram пару слов о задаче. Отвечу, уложится ли это в бюджет, и покажу похожий пример.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/pavsmir55">Написать в Telegram</a>
+          <a class="btn btn-ghost" href="mailto:pavel185569@yandex.ru">На почту</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Pavel Smirnov · сайты, боты и автоматизация</span>
+    <span><a href="https://t.me/pavsmir55">@pavsmir55</a> · <a href="mailto:pavel185569@yandex.ru">pavel185569@yandex.ru</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
