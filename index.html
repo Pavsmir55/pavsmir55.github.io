@@ -123,6 +123,15 @@
   .demo-list li { padding-left: 26px; position: relative; color: var(--muted); font-size: 15px; }
   .demo-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
+  .admin-grid { display: grid; grid-template-columns: 1fr 320px; gap: 44px; align-items: center; }
+  .admin-grid img {
+    width: 100%; max-width: 320px; display: block; border-radius: 28px;
+    border: 1px solid var(--border); box-shadow: 0 26px 60px rgba(0, 0, 0, .5); justify-self: end;
+  }
+  .admin-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+  .admin-list li { padding-left: 26px; position: relative; color: var(--muted); font-size: 15px; }
+  .admin-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
   /* steps */
   .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .step { position: relative; padding-top: 8px; }
@@ -163,6 +172,8 @@
   @media (max-width: 900px) {
     .grid-3, .steps { grid-template-columns: repeat(2, 1fr); }
     .demo-grid { grid-template-columns: 1fr; }
+    .admin-grid { grid-template-columns: 1fr; }
+    .admin-grid img { justify-self: center; }
     .nav-links { display: none; }
   }
   @media (max-width: 600px) {
@@ -226,7 +237,7 @@
             <li>форма заявки с уведомлением</li>
             <li>тексты и структура под ваш бизнес</li>
           </ul>
-          <div class="price-row"><span class="price">от 6 000 ₽</span><small>3–5 дней</small></div>
+          <div class="price-row"><span class="price">от 3 000 ₽</span><small>3–4 дня</small></div>
         </div>
         <div class="card">
           <div class="icon">🤖</div>
@@ -237,7 +248,7 @@
             <li>уведомление о записи и отмене</li>
             <li>напоминание клиенту за 2 часа</li>
           </ul>
-          <div class="price-row"><span class="price">от 9 000 ₽</span><small>3–5 дней</small></div>
+          <div class="price-row"><span class="price">от 5 000 ₽</span><small>3–5 дней</small></div>
         </div>
         <div class="card">
           <div class="icon">⚙️</div>
@@ -248,7 +259,7 @@
             <li>выгрузка в Excel / Google Sheets</li>
             <li>отчёт в Telegram или на почту</li>
           </ul>
-          <div class="price-row"><span class="price">от 5 000 ₽</span><small>2–5 дней</small></div>
+          <div class="price-row"><span class="price">от 3 000 ₽</span><small>2–5 дней</small></div>
         </div>
       </div>
     </div>
@@ -269,7 +280,7 @@
             <li>запись без звонков</li>
             <li>уведомления и напоминания</li>
           </ul>
-          <div class="price-row"><span class="price">22 000 ₽</span><small>7–10 дней</small></div>
+          <div class="price-row"><span class="price">12 000 ₽</span><small>7–10 дней</small></div>
         </div>
         <div class="card">
           <h3>Учёт без рутины</h3>
@@ -279,7 +290,7 @@
             <li>таблица всегда актуальна</li>
             <li>уведомление при изменениях</li>
           </ul>
-          <div class="price-row"><span class="price">18 000 ₽</span><small>5–8 дней</small></div>
+          <div class="price-row"><span class="price">10 000 ₽</span><small>5–8 дней</small></div>
         </div>
         <div class="card">
           <h3>Магазин в Telegram</h3>
@@ -289,7 +300,7 @@
             <li>корзина и оформление</li>
             <li>админка для заказов</li>
           </ul>
-          <div class="price-row"><span class="price">25 000 ₽</span><small>10–14 дней</small></div>
+          <div class="price-row"><span class="price">15 000 ₽</span><small>10–14 дней</small></div>
         </div>
       </div>
     </div>
@@ -317,6 +328,24 @@
         </ul>
         <a class="btn btn-primary" href="#contact">Хочу такого бота</a>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap admin-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2>Панель администратора</h2>
+          <p>В том же боте, команда <code style="color:var(--accent)">/admin</code>. Отдельное приложение не нужно — всё приходит сообщением в Telegram.</p>
+        </div>
+        <ul class="admin-list">
+          <li>записи на сегодня и на завтра с именами и телефонами</li>
+          <li>мгновенное уведомление о новой записи и об отмене</li>
+          <li>сводка: активные записи, отмены, база клиентов</li>
+          <li>доступ только у владельца салона</li>
+        </ul>
+      </div>
+      <img src="assets/admin.png" alt="Панель администратора бота">
     </div>
   </section>
 
